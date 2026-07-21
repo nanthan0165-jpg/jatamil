@@ -1,0 +1,6 @@
+{
+  "name": "NihongoTamil",
+  "description": "A highly polished, YouTube-style interactive Japanese learning application for Tamil speakers, covering JLPT levels N5 to N1 with rich step-by-step audio lessons, vocabulary decks, grammar guides, and dynamic mock quizzes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

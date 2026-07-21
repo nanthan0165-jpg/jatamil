@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#dc2626" />
+    <title>NihongoTamil - Learn Japanese in Tamil</title>
+    <script>
+      (function() {
+        var theme = "light";
+        try {
+          var match = document.cookie.match(new RegExp('(^| )nt_theme=([^;]+)'));
+          if (match) {
+            theme = match[2];
+          } else {
+            theme = localStorage.getItem("nt_theme") || "light";
+          }
+        } catch(e) {}
+        if (theme === "dark" || theme === "sakura") {
+          document.documentElement.classList.add(theme);
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

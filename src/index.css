@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Tamil", "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Premium Custom Theme Variables & Overrides */
+
+/* 1. Dark Theme Overrides */
+.dark {
+  /* Page & background colors */
+  --color-zinc-950: #08080a;      /* Sleek deep charcoal-black page background */
+  --color-zinc-900: #121214;      /* Raised premium obsidian card background */
+  --color-zinc-800: #1c1c1f;      /* Subsurface hover and search fields */
+  --color-zinc-700: #26262b;      /* Secondary dark border */
+  
+  /* Text and details */
+  --color-zinc-100: #f4f4f5;      /* Crisp off-white main text */
+  --color-zinc-200: #e4e4e7;      /* Clean secondary light text */
+  --color-zinc-400: #a1a1aa;      /* Soft warm muted text */
+  --color-zinc-500: #71717a;      /* Deep muted placeholder text */
+  --color-zinc-200: #1e1e21;      /* Clean dark border */
+  
+  /* Ruby Red / Rose accents */
+  --color-red-50: #2d060e;        /* Subtle deep crimson mist */
+  --color-red-100: #4c0519;       /* Dark crimson borders */
+  --color-red-200: #4c0519;
+  --color-red-500: #f43f5e;       /* Radiant ruby pink-red stamp */
+  --color-red-600: #f43f5e;
+  --color-red-700: #fda4af;       /* Soft pink rose hover text */
+  --color-red-900: #881337;
+  --color-red-950: #2d060e;
+}
+
+/* 2. Sakura Theme Overrides */
+.sakura {
+  /* Pale Cherry Blossom Pink Canvas */
+  --color-zinc-50: #fff5f6;       /* Tender blush pink page background */
+  --color-zinc-950: #fff5f6;      /* Keep overall page background uniform */
+  
+  /* Crisp White Cards for Supreme Readability */
+  --color-white: #ffffff;         
+  --color-zinc-900: #ffffff;      /* Fallback for dark:bg-zinc-900 components */
+  
+  /* Pastel Rose Petal Subsurfaces & Hover */
+  --color-zinc-100: #ffeef1;      
+  --color-zinc-800: #ffeef1;      
+  
+  /* Soft gold-pink borders */
+  --color-zinc-200: #ffd0d6;      
+  --color-zinc-700: #ffd0d6;      
+  
+  /* High-Contrast Cherry Chocolate Primary Text */
+  --color-zinc-900: #4a121a;      
+  --color-zinc-800: #4a121a;      
+  --color-zinc-950: #3a1117;      
+  
+  /* Soft warm dusty-rose secondary/muted text */
+  --color-zinc-500: #8b5d66;      
+  --color-zinc-400: #8b5d66;      
+  
+  /* Light text inside dark accent elements */
+  --color-zinc-100: #fff5f6;      
+  
+  /* Beautiful Vibrant Sakura Accent Colors */
+  --color-red-50: #fff0f3;        /* Soft pink blossom mist background */
+  --color-red-100: #ffccd5;       /* Delicate petal accent border */
+  --color-red-200: #ffccd5;       
+  --color-red-500: #ec4899;       /* Vibrant cherry blossom pink stamp */
+  --color-red-600: #ec4899;       
+  --color-red-700: #db2777;       /* Deep rose pink hover */
+  --color-red-900: #5c061c;       /* Rich cherry border */
+  --color-red-950: #fff0f3;
+}
+
+/* Falling Sakura Petals Animation Keyframes */
+@keyframes fall {
+  0% {
+    top: -10%;
+    transform: translateX(0) rotate(45deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    transform: translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-fall {
+  animation: fall 12s linear infinite;
+}
+
+/* Touch & Smooth Scrolling Enhancements */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modern & Clean Thin Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* Smooth Interactive Utilities */
+.smooth-scroll-x {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Hide standard scrollbar in Firefox */
+}
+
+.smooth-scroll-x::-webkit-scrollbar {
+  display: none; /* Hide scrollbar in Webkit */
+}
+
+.scroll-snap-align-start {
+  scroll-snap-align: start;
+}
+
+/* Fix active touch feedback delays */
+button, [role="button"], a {
+  touch-action: manipulation;
+}
+
+/* Custom Keyframes for Premium Transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
