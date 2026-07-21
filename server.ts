@@ -5,9 +5,14 @@ import crypto from "crypto";
 import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
 
-// Support ES Modules dirname
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// NEW CODE (Safe for both Dev & Render Build)
+import { fileURLToPath } from "url";
+
+const __filename = typeof import.meta !== 'undefined' && import.meta.url 
+  ? fileURLToPath(import.meta.url) 
+  : (typeof __filename !== 'undefined' ? __filename : '');
+
+const __dirname = __filename ? path.dirname(__filename) : process.cwd();
 
 interface UserReply {
   user: string;
